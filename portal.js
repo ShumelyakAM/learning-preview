@@ -4,6 +4,7 @@ const icon=n=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+icons[
 const btn=(a,t,i='',cl='outline')=>'<button type="button" class="'+cl+'" data-act="'+a+'">'+(i?icon(i):'')+t+'</button>'
 const invite=location.hash.slice(1)
 const valid=/^[\w-]{32}$/.test(invite)
+window.addEventListener('hashchange',()=>location.reload())
 const record='learning-preview-v1'
 let data,key,videoURL,trainerURL,loading,screen,storeOK=true
 let progress={video:false,practice:false,history:[]}
@@ -43,6 +44,8 @@ $('#signin').onsubmit=async e=>{
     b.disabled=false;b.textContent='Войти'
   }
 }
+$('#signin button').textContent='Войти'
+$('#signin button').disabled=!valid
 function marks(){
   const score=Math.max(0,...progress.history)
   const done=Number(progress.video)+Number(progress.practice)+Number(score>=80)
